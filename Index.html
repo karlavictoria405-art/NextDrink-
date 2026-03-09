@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NextDrink - Garçons e Eventos</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+background:#000;
+color:white;
+font-family:Inter;
+}
+
+.btn{
+background:#d4a913;
+padding:14px;
+border-radius:10px;
+width:100%;
+margin-top:10px;
+font-weight:600;
+}
+
+.card{
+background:#111;
+padding:16px;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:6px;
+background:#111;
+border:1px solid #333;
+border-radius:8px;
+}
+
+.screen{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+
+<div id="home" class="screen active p-6">
+
+<h1 class="text-3xl font-bold mb-2">NextDrink</h1>
+<p class="mb-6 text-gray-400">
+Aqui você encontra os melhores garçons para o seu evento.
+</p>
+
+<button class="btn" onclick="showScreen('empresaCidade')">
+Sou empresa
+</button>
+
+<button class="btn" onclick="showScreen('profCidade')">
+Sou garçom ou barman
+</button>
+
+</div>
+
+
+<!-- ESCOLHER CIDADE EMPRESA -->
+
+<div id="empresaCidade" class="screen p-6">
+
+<h2 class="text-xl mb-4">Escolha a cidade</h2>
+
+<button class="btn" onclick="empresaCadastro('Castro')">Castro</button>
+
+<button class="btn" onclick="empresaCadastro('Ponta Grossa')">Ponta Grossa</button>
+
+<button class="btn" onclick="empresaCadastro('Carambeí')">Carambeí</button>
+
+<button class="btn" onclick="empresaCadastro('Piraí do Sul')">Piraí do Sul</button>
+
+</div>
+
+
+<!-- CADASTRO EMPRESA -->
+
+<div id="empresaCadastro" class="screen p-6">
+
+<h2 class="text-xl mb-4">Cadastro empresa</h2>
+
+<input id="empresaNome" placeholder="Nome da empresa">
+
+<input id="empresaEmail" placeholder="Email">
+
+<input id="empresaTelefone" placeholder="Telefone">
+
+<p id="empresaCidadeTexto"></p>
+
+<button class="btn" onclick="salvarEmpresa()">
+Criar conta
+</button>
+
+</div>
+
+
+
+<!-- ESCOLHER CIDADE PROFISSIONAL -->
+
+<div id="profCidade" class="screen p-6">
+
+<h2 class="text-xl mb-4">Escolha a cidade</h2>
+
+<button class="btn" onclick="profCadastro('Castro')">Castro</button>
+
+<button class="btn" onclick="profCadastro('Ponta Grossa')">Ponta Grossa</button>
+
+<button class="btn" onclick="profCadastro('Carambeí')">Carambeí</button>
+
+<button class="btn" onclick="profCadastro('Piraí do Sul')">Piraí do Sul</button>
+
+</div>
+
+
+
+<!-- CADASTRO PROFISSIONAL -->
+
+<div id="profCadastro" class="screen p-6">
+
+<h2 class="text-xl mb-4">Cadastro profissional</h2>
+
+<input id="profNome" placeholder="Nome">
+
+<input id="profEmail" placeholder="Email">
+
+<input id="profTelefone" placeholder="Telefone">
+
+<select id="profTipo">
+
+<option>Garçom</option>
+<option>Barman</option>
+
+</select>
+
+<input id="profValor" placeholder="Valor por hora">
+
+<p id="profCidadeTexto"></p>
+
+<button class="btn" onclick="salvarProfissional()">
+Criar cadastro
+</button>
+
+</div>
+
+
+
+<!-- DASHBOARD EMPRESA -->
+
+<div id="empresaDashboard" class="screen p-6">
+
+<h2 class="text-xl mb-4">Eventos</h2>
+
+<button class="btn" onclick="showScreen('criarEvento')">
+Criar evento
+</button>
+
+<div id="listaEventos"></div>
+
+</div>
+
+
+
+<!-- CRIAR EVENTO -->
+
+<div id="criarEvento" class="screen p-6">
+
+<h2 class="text-xl mb-4">Criar evento</h2>
+
+<input id="eventoData" type="date">
+
+<input id="eventoHora" type="time">
+
+<input id="eventoGarcons" placeholder="Quantidade de garçons">
+
+<input id="eventoValor" placeholder="Valor oferecido">
+
+<button class="btn" onclick="criarEvento()">
+Publicar evento
+</button>
+
+</div>
+
+
+
+<script>
+
+let cidadeEmpresa=""
+let cidadeProf=""
+
+function showScreen(id){
+
+document.querySelectorAll(".screen")
+.forEach(s=>s.classList.remove("active"))
+
+document.getElementById(id).classList.add("active")
+
+}
+
+function empresaCadastro(cidade){
+
+cidadeEmpresa=cidade
+
+document.getElementById("empresaCidadeTexto")
+.innerText="Cidade: "+cidade
+
+showScreen("empresaCadastro")
+
+}
+
+function profCadastro(cidade){
+
+cidadeProf=cidade
+
+document.getElementById("profCidadeTexto")
+.innerText="Cidade: "+cidade
+
+showScreen("profCadastro")
+
+}
+
+
+
+function salvarEmpresa(){
+
+let nome=document.getElementById("empresaNome").value
+
+localStorage.setItem("empresaNome",nome)
+
+showScreen("empresaDashboard")
+
+}
+
+
+
+function salvarProfissional(){
+
+alert("Cadastro criado! Em breve você verá eventos disponíveis.")
+
+showScreen("home")
+
+}
+
+
+
+function criarEvento(){
+
+let data=document.getElementById("eventoData").value
+
+let valor=document.getElementById("eventoValor").value
+
+let evento={
+data:data,
+valor:valor
+}
+
+let eventos=JSON.parse(localStorage.getItem("eventos")||"[]")
+
+eventos.push(evento)
+
+localStorage.setItem("eventos",JSON.stringify(eventos))
+
+mostrarEventos()
+
+showScreen("empresaDashboard")
+
+}
+
+
+
+function mostrarEventos(){
+
+let eventos=JSON.parse(localStorage.getItem("eventos")||"[]")
+
+let lista=document.getElementById("listaEventos")
+
+lista.innerHTML=""
+
+eventos.forEach(e=>{
+
+lista.innerHTML+=`
+<div class="card">
+Evento dia ${e.data}
+<br>
+Valor R$ ${e.valor}
+</div>
+`
+
+})
+
+}
+
+mostrarEventos()
+
+</script>
+
+</body>
+</html>
